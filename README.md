@@ -94,6 +94,7 @@ flowchart LR
 This repo is tracker-neutral.
 
 - Use `docs/linear-import.md` to map Markdown tickets to Linear.
+- Use `docs/personal-automation-agent.md` to convert repeated workflows into approved, versioned skills.
 - Use source links in ticket frontmatter to connect Asana, Jira, GitHub Issues, or docs.
 - Keep this repo as the durable execution layer even when the external tracker is the stakeholder-facing layer.
 
