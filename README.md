@@ -1,38 +1,123 @@
-# Agent Project OS
+# WorkRail
 
-A local-first ticket workflow for humans and AI agents.
+> Agents on rails. Tickets in, reviewed work out.
 
-This project turns a repo into a small operating system for execution:
+WorkRail is a GitHub-native execution layer for AI agents, engineering teams, and product operators. It lets an agent pick up a real ticket, execute the work, validate the result, and move the ticket through a lifecycle.
 
-- Markdown tickets define scope.
-- Folders define state.
-- Scripts move work through the lifecycle.
-- Validation blocks incomplete work.
-- Logs make progress auditable.
+No SaaS. No dashboard. No orchestration server. Just files, folders, scripts, validation, and logs.
 
-It is intentionally simple. No hosted app is required, and it can coexist with Linear, Asana, Jira, GitHub Issues, or any other tracker.
+## What This Actually Does
 
-## Why This Exists
+This repo turns agent work into a deterministic loop:
 
-Most agent workflows fail for predictable reasons: unclear scope, invisible assumptions, skipped validation, and untracked state. Agent Project OS fixes that with a deterministic file-system workflow.
+1. Pick a real ticket from `tickets/todo`.
+2. Move it to `tickets/in-progress`.
+3. Execute the smallest safe change.
+4. Run validation.
+5. Move it to `tickets/review`.
 
-Agents do not invent work. They select one ticket, execute the smallest safe slice, validate it, and move it to review.
+Tickets are the unit of work. Folders are the state machine. Scripts are the transition functions. Logs are the audit trail.
+
+## 60-Second Demo
+
+Clone it and run the built-in demo agent:
+
+```bash
+git clone https://github.com/bennewell35/workrail
+cd workrail
+./scripts/reset-demo.sh
+./scripts/run-agent.sh --agent ./scripts/demo-agent.sh
+```
+
+What you will see:
+
+- A ticket moves from `tickets/todo` to `tickets/in-progress`.
+- The demo agent fixes `examples/demo-app/status.md`.
+- Validation runs.
+- The ticket moves to `tickets/review`.
+- The Work Log records what happened.
+
+Inspect the result:
+
+```bash
+./scripts/agent-status.sh
+git diff -- tickets examples
+```
+
+Reset and replay:
+
+```bash
+./scripts/reset-demo.sh
+```
+
+## Bring Your Own Agent
+
+Use any local agent command that can accept a ticket path:
+
+```bash
+./scripts/run-agent.sh --agent "your-agent-command"
+```
+
+`run-agent.sh` passes the active ticket path as the final argument and exposes:
+
+```bash
+AGENT_ROOT=/path/to/repo
+AGENT_TICKET=/path/to/active-ticket.md
+```
+
+If no agent command is supplied, `run-agent.sh` still selects and starts the next ticket, then prints the active ticket path for manual execution.
+
+## Why This Is Different
+
+| Common agent workflows | WorkRail |
+| --- | --- |
+| Prompt-driven | Ticket-driven |
+| Invisible state | Folder-based state |
+| Vague scope | Markdown contract |
+| Optional validation | Validation gate |
+| Hard to audit | Append-only Work Log |
+| Hosted workflow dependency | Local-first files |
+
+This is not an agent framework. It is an execution layer for real work.
+
+## Who It Is For
+
+- Developers who want agents to work from clear tickets instead of loose prompts.
+- Engineering leads who need state, validation, and auditability before trusting agent work.
+- Product operators who want ideas, bugs, and customer feedback converted into executable work.
+- Small teams that want issue-tracker discipline without another hosted system.
+
+## The Mental Model
+
+WorkRail turns a repo into a workflow engine:
+
+- Tickets are contracts.
+- Folders are state.
+- Scripts are transitions.
+- Validation is the gate.
+- Work Logs are the audit trail.
+
+If an agent can read files and run commands, it can run on WorkRail.
 
 ## Quick Start
 
+Create a ticket:
+
 ```bash
-git clone <your-repo-url>
-cd agent-project-os
-./scripts/agent-status.sh
-./scripts/new-ticket.sh TICKET-001 "Fix login loading state" high
-./scripts/start-ticket.sh TICKET-001
+./scripts/new-ticket.sh TICKET-002 "Fix login loading state" high
 ```
 
-After implementing the work:
+Start it:
+
+```bash
+./scripts/start-ticket.sh TICKET-002
+```
+
+Validate before review:
 
 ```bash
 ./scripts/validate.sh
-./scripts/review-ticket.sh TICKET-001
+./scripts/review-ticket.sh TICKET-002
 ```
 
 ## Folder Model
@@ -72,11 +157,12 @@ flowchart LR
 
 ```bash
 ./scripts/agent-status.sh
-./scripts/new-ticket.sh TICKET-001 "Title" high
-./scripts/start-ticket.sh TICKET-001
-./scripts/block-ticket.sh TICKET-001 "Missing API credentials"
-./scripts/review-ticket.sh TICKET-001
-./scripts/complete-ticket.sh TICKET-001
+./scripts/new-ticket.sh TICKET-002 "Title" high
+./scripts/start-ticket.sh TICKET-002
+./scripts/run-agent.sh --agent ./scripts/demo-agent.sh
+./scripts/block-ticket.sh TICKET-002 "Missing API credentials"
+./scripts/review-ticket.sh TICKET-002
+./scripts/complete-ticket.sh TICKET-002
 ./scripts/validate.sh
 ```
 
@@ -95,16 +181,20 @@ This repo is tracker-neutral.
 
 - Use `docs/linear-import.md` to map Markdown tickets to Linear.
 - Use `docs/personal-automation-agent.md` to convert repeated workflows into approved, versioned skills.
-- Use source links in ticket frontmatter to connect Asana, Jira, GitHub Issues, or docs.
+- Use source links in ticket frontmatter to connect issue trackers or docs.
 - Keep this repo as the durable execution layer even when the external tracker is the stakeholder-facing layer.
 
-## What To Share
+## Launch Thread
 
-This project is useful as a public template because it is small enough to understand in one sitting and strict enough to run real work.
+Use [docs/launch-thread.md](docs/launch-thread.md) for a copy-ready X thread and demo recording checklist.
 
-Suggested launch angle:
+## Roadmap
 
-> I built a local-first ticket workflow for AI agents: Markdown tickets, folder-based state, validation scripts, and append-only work logs. No SaaS required. Agents get deterministic work instead of vague prompts.
+See [ROADMAP.md](ROADMAP.md).
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 

@@ -7,7 +7,7 @@ This project is ready to publish as a normal open-source GitHub repository.
 ```bash
 git init -b main
 git add .
-git commit -m "Initial Agent Project OS"
+git commit -m "Initial WorkRail"
 ```
 
 ## Create Remote
@@ -15,20 +15,20 @@ git commit -m "Initial Agent Project OS"
 Create a public GitHub repo named:
 
 ```text
-agent-project-os
+workrail
 ```
 
 Then connect it:
 
 ```bash
-git remote add origin git@github.com:<your-user>/agent-project-os.git
+git remote add origin git@github.com:<your-user>/workrail.git
 git push -u origin main
 ```
 
 ## Suggested Description
 
 ```text
-A local-first ticket workflow for AI agents: Markdown tickets, folder-based state, validation scripts, and append-only work logs.
+Agents on rails. Tickets in, reviewed work out.
 ```
 
 ## Suggested Topics
@@ -46,7 +46,7 @@ local-first
 ## Launch Post Draft
 
 ```text
-I built Agent Project OS: a local-first ticket workflow for AI agents.
+I built WorkRail: a GitHub-native execution layer for AI agents.
 
 Markdown tickets define scope.
 Folders define state.

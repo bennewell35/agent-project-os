@@ -1,6 +1,6 @@
 # Memory And Context Workflow
 
-Agent Project OS works best when durable context and local evidence are both available.
+WorkRail works best when durable context and local evidence are both available.
 
 ## Durable Context
 

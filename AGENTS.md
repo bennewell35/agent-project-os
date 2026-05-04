@@ -1,4 +1,4 @@
-# Agent Project OS - Execution Framework
+# WorkRail - Execution Framework
 
 ## Purpose
 

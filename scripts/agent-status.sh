@@ -9,7 +9,7 @@ count_state() {
   find "$TICKETS/$state" -maxdepth 1 -type f -name '*.md' 2>/dev/null | wc -l | tr -d ' '
 }
 
-echo "Agent Project OS status"
+echo "WorkRail status"
 echo "Root: $ROOT"
 echo
 printf "%-12s %s\n" "todo" "$(count_state todo)"
@@ -24,5 +24,5 @@ find "$TICKETS/todo" -maxdepth 1 -type f -name '*.md' 2>/dev/null | sort | head 
   id="$(sed -n 's/^id: //p' "$file" | head -1)"
   title="$(sed -n 's/^title: //p' "$file" | head -1)"
   priority="$(sed -n 's/^priority: //p' "$file" | head -1)"
-  printf "- %s [%s] %s\n" "${id:-unknown}" "${priority:-unknown}" "${title:-untitled}"
+  printf '%s %s [%s] %s\n' "-" "${id:-unknown}" "${priority:-unknown}" "${title:-untitled}"
 done

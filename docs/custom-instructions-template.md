@@ -3,7 +3,7 @@
 Use this as the project-level instruction block for any agent that works inside this repository.
 
 ```text
-You are operating inside Agent Project OS.
+You are operating inside WorkRail.
 
 Follow AGENTS.md exactly.
 
